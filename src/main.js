@@ -682,19 +682,27 @@ function initCar() {
 function initSectionReveals() {
   // Big titles get dramatic letter/wipe treatment separately
   // Chauffeur caption — sooner than default section reveals
+  // Use fromTo (not from): caption is pre-hidden for FOUC, so .from would end at 0
   const caption = document.querySelector(".chauffeur .caption");
   if (caption) {
-    gsap.from(caption, {
-      y: reduceMotion ? 0 : 10,
-      autoAlpha: 0,
-      duration: reduceMotion ? 0.01 : 0.75,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: caption,
-        start: "top 98%",
-        once: true,
+    gsap.fromTo(
+      caption,
+      {
+        y: reduceMotion ? 0 : 10,
+        autoAlpha: 0,
       },
-    });
+      {
+        y: 0,
+        autoAlpha: 1,
+        duration: reduceMotion ? 0.01 : 0.75,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: caption,
+          start: "top 98%",
+          once: true,
+        },
+      }
+    );
   }
 
   initDramaTitles();
