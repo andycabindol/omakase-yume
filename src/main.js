@@ -696,9 +696,10 @@ function initSectionReveals() {
         autoAlpha: 1,
         duration: reduceMotion ? 0.01 : 0.75,
         ease: "power3.out",
+        immediateRender: false,
         scrollTrigger: {
-          trigger: caption,
-          start: "top 98%",
+          trigger: ".chauffeur .car-stage",
+          start: "top 70%",
           once: true,
         },
       }

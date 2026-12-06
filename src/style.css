@@ -821,6 +821,8 @@ body.scroll-locked {
 }
 
 .chauffeur .caption {
+  position: relative;
+  z-index: 3; /* above the car image it overlaps via negative margin */
   margin: -90px auto 0;
   max-width: none;
   width: max-content;
