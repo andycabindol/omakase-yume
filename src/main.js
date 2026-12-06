@@ -1071,14 +1071,19 @@ function initGiftAnimations() {
   initSectionReveals();
   window.addEventListener("resize", fitBrandLines);
 
+  let heroStarted = false;
   const startHero = () => {
+    if (heroStarted) return;
+    heroStarted = true;
     fitBrandLines();
     playHeroReveal();
     requestAnimationFrame(() => ScrollTrigger.refresh());
   };
 
+  // Safari can stall fonts.ready — don't leave the hero blank forever
   if (document.fonts?.ready) {
     document.fonts.ready.then(startHero);
+    window.setTimeout(startHero, 1200);
   } else {
     startHero();
   }
@@ -1218,6 +1223,8 @@ function playHeroReveal() {
   // Fit brand to final size BEFORE animating — no scale settle / chop
   fitBrandLines();
 
+  // Parents must be visible or Safari keeps word children clipped/hidden
+  gsap.set([merry, awaits].filter(Boolean), { autoAlpha: 1, visibility: "visible" });
   gsap.set([...merryWords, ...awaitsWords], {
     autoAlpha: 0,
     y: 8,
