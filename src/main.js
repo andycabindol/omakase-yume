@@ -1051,6 +1051,20 @@ function initAwardsTicker() {
 }
 
 function initGiftAnimations() {
+  // Lock hero content hidden immediately (before fonts.ready) — no flash
+  if (!reduceMotion) {
+    gsap.set(
+      [
+        ".hero__intro-line",
+        ".hero__plate",
+        ".awards-block",
+        ".courses__sub",
+        ".chauffeur .caption",
+      ],
+      { autoAlpha: 0 }
+    );
+  }
+
   initOrbit();
   initCar();
   initAwardsTicker();

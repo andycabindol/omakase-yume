@@ -312,6 +312,9 @@ button {
 
 .hero__intro-line {
   display: block;
+  /* Hidden until hero entrance — prevents FOUC on slow mobile */
+  opacity: 0;
+  visibility: hidden;
 }
 
 .confetti-canvas {
@@ -397,6 +400,9 @@ body.scroll-locked {
   display: inline-block;
   line-height: inherit;
   color: #ff1f3d;
+  /* Stay hidden until the hero letter reveal starts */
+  opacity: 0;
+  visibility: hidden;
 }
 
 .brand__fill--ink {
@@ -435,6 +441,11 @@ body.scroll-locked {
   position: relative;
 }
 
+.drama-title:not([data-drama="1"]) {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .drama-line {
   position: relative;
   display: block;
@@ -453,6 +464,9 @@ body.scroll-locked {
   position: relative;
   line-height: inherit;
   color: #ff1f3d;
+  /* Hidden until letter reveal plays */
+  opacity: 0;
+  visibility: hidden;
 }
 
 .drama-ink {
@@ -488,6 +502,9 @@ body.scroll-locked {
   margin: 0;
   transform: translateX(-50%);
   pointer-events: none;
+  /* Hidden until hero entrance — prevents FOUC on slow mobile */
+  opacity: 0;
+  visibility: hidden;
 }
 
 .hero__sushi {
@@ -507,6 +524,9 @@ body.scroll-locked {
   width: calc(100% + 2.5rem);
   margin-left: -1.25rem;
   margin-right: -1.25rem;
+  /* Hidden until hero entrance — prevents FOUC on slow mobile */
+  opacity: 0;
+  visibility: hidden;
 }
 
 .michelin-badge {
@@ -730,6 +750,8 @@ body.scroll-locked {
   font-weight: 400;
   color: var(--ink-soft);
   text-transform: lowercase;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .bubble {
@@ -807,6 +829,8 @@ body.scroll-locked {
   color: var(--ink);
   text-align: center;
   white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .car {
@@ -1010,6 +1034,18 @@ body.scroll-locked {
   .car-wrap,
   .gift {
     transition: none !important;
+  }
+
+  .hero__intro-line,
+  .hero__plate,
+  .awards-block,
+  .brand__letter,
+  .drama-title,
+  .drama-letter,
+  .courses__sub,
+  .chauffeur .caption {
+    opacity: 1;
+    visibility: visible;
   }
 }
 
