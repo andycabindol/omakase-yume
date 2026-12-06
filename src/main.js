@@ -109,23 +109,27 @@ function initOrbit() {
   const core = document.getElementById("orbit-core");
   if (!orbit || !core) return;
 
+  // Respect Vite `base` (needed for GitHub Pages project URLs)
+  const asset = (path) =>
+    `${import.meta.env.BASE_URL}${String(path).replace(/^\//, "")}`;
+
   const sushiAssets = [
-    { src: "/assets/salmon.png?v=5", label: "Salmon nigiri" },
-    { src: "/assets/tuna-nigiri.png", label: "Tuna nigiri" },
-    { src: "/assets/tuna-maki.png", label: "Tuna maki" },
-    { src: "/assets/hamachi.png", label: "Hamachi nigiri" },
-    { src: "/assets/uni.png", label: "Uni gunkan" },
-    { src: "/assets/ebi.png", label: "Ebi nigiri" },
-    { src: "/assets/otoro.png", label: "Otoro nigiri" },
-    { src: "/assets/scallop.png", label: "Scallop nigiri" },
-    { src: "/assets/ikura.png", label: "Ikura gunkan" },
-    { src: "/assets/tamago.png", label: "Tamago nigiri" },
-    { src: "/assets/saba.png", label: "Saba nigiri" },
-    { src: "/assets/tako.png", label: "Tako nigiri" },
-    { src: "/assets/unagi.png", label: "Unagi nigiri" },
-    { src: "/assets/aji.png", label: "Aji nigiri" },
-    { src: "/assets/hirame.png", label: "Hirame nigiri" },
-    { src: "/assets/negitoro.png", label: "Negitoro gunkan" },
+    { src: asset("assets/salmon.png?v=5"), label: "Salmon nigiri" },
+    { src: asset("assets/tuna-nigiri.png"), label: "Tuna nigiri" },
+    { src: asset("assets/tuna-maki.png"), label: "Tuna maki" },
+    { src: asset("assets/hamachi.png"), label: "Hamachi nigiri" },
+    { src: asset("assets/uni.png"), label: "Uni gunkan" },
+    { src: asset("assets/ebi.png"), label: "Ebi nigiri" },
+    { src: asset("assets/otoro.png"), label: "Otoro nigiri" },
+    { src: asset("assets/scallop.png"), label: "Scallop nigiri" },
+    { src: asset("assets/ikura.png"), label: "Ikura gunkan" },
+    { src: asset("assets/tamago.png"), label: "Tamago nigiri" },
+    { src: asset("assets/saba.png"), label: "Saba nigiri" },
+    { src: asset("assets/tako.png"), label: "Tako nigiri" },
+    { src: asset("assets/unagi.png"), label: "Unagi nigiri" },
+    { src: asset("assets/aji.png"), label: "Aji nigiri" },
+    { src: asset("assets/hirame.png"), label: "Hirame nigiri" },
+    { src: asset("assets/negitoro.png"), label: "Negitoro gunkan" },
   ];
 
   // Build exactly 16 unique bubbles, same size
