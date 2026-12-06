@@ -5,6 +5,22 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Always start at the top on reload — mid-page restores leave a blank hero
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+const jumpToTop = () => {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+};
+jumpToTop();
+window.addEventListener("pageshow", (e) => {
+  // bfcache / reload restores
+  if (e.persisted) jumpToTop();
+});
+requestAnimationFrame(jumpToTop);
+
 const gift = document.getElementById("gift");
 
 /* ——— Calendar (.ics + Google) ——— */
