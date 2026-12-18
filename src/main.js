@@ -25,15 +25,15 @@ const gift = document.getElementById("gift");
 
 /* ——— Calendar (.ics + Google) ——— */
 function buildCalendarLinks() {
-  // Saturday Dec 26, 2026 — drive 5:45–6:45 PM, dinner 7:00 PM
-  const driveStart = "20261226T174500";
-  const driveEnd = "20261226T184500";
+  // Saturday Dec 26, 2026 — pickup/drive 5:00–6:00 PM, dinner 7:00 PM
+  const driveStart = "20261226T170000";
+  const driveEnd = "20261226T180000";
   const dinnerStart = "20261226T190000";
   const dinnerEnd = "20261226T210000";
 
   const driveTitle = "Chauffeur to Chicago";
   const driveDetails =
-    "Professional chauffeur pickup at 5:45 PM for the ride into Chicago.";
+    "Professional chauffeur pickup at 5:00 PM for the ride into Chicago.";
   const dinnerTitle = "Omakase Yume Reservation";
   const dinnerDetails =
     "Your Christmas gift: a 16-course omakase dinner at Omakase Yume.";
